@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Energy Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>Last 7 Days Energy Usage</h2>
+<canvas id="weeklyChart"></canvas>
+
+<h2>Device Energy Comparison (Today)</h2>
+<canvas id="deviceChart"></canvas>
+
+<script th:inline="javascript">
+    const weeklyData = [[${weeklyEnergy.values()}]];
+    const weeklyLabels = [[${weeklyEnergy.keySet()}]];
+
+    new Chart(document.getElementById("weeklyChart"), {
+        type: 'line',
+        data: {
+            labels: weeklyLabels,
+            datasets: [{
+                label: 'Energy (kWh)',
+                data: weeklyData
+            }]
+        }
+    });
+
+    const deviceData = [[${deviceComparison.values()}]];
+    const deviceLabels = [[${deviceComparison.keySet()}]];
+
+    new Chart(document.getElementById("deviceChart"), {
+        type: 'bar',
+        data: {
+            labels: deviceLabels,
+            datasets: [{
+                label: 'Energy Today',
+                data: deviceData
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>
